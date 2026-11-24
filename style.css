@@ -526,6 +526,11 @@ ul { list-style: none; }
   padding: 28px;
 }
 .project-card-wide .project-body .btn-link + .btn-link { margin-top: 8px; }
+.sanggar-gallery button:last-child img {
+  object-fit: contain;
+  background: #081020;
+  padding: 8px;
+}
 .project-body {
   position: absolute;
   z-index: 2;
