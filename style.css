@@ -781,6 +781,7 @@ ul { list-style: none; }
 .admin-entry span { display: flex; flex: 1; flex-direction: column; color: var(--white); font-weight: 600; line-height: 1.25; }
 .admin-entry small { color: var(--muted); font-size: 0.68rem; font-weight: 500; }
 .admin-entry:hover { transform: translateY(-3px); border-color: var(--orange); background: rgba(255, 179, 92, 0.12); }
+.admin-entry[hidden] { display: none; }
 .to-top {
   position: fixed;
   right: 22px;

@@ -106,6 +106,11 @@ function renderPortfolio(data) {
 }
 
 function setupDynamicInteractions() {
+  const adminEntry = document.querySelector(".admin-entry");
+  if (adminEntry && location.hostname.endsWith("github.io")) {
+    adminEntry.hidden = true;
+  }
+
   const navbar = document.querySelector("#navbar");
   const navMenu = document.querySelector("#navMenu");
   const navToggle = document.querySelector("#navToggle");
