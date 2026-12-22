@@ -3,14 +3,18 @@ let portfolio = null;
 async function loadPortfolio() {
   try {
     let data = null;
-    try {
-      const response = await fetch("portfolio.php?v=" + Date.now());
-      if (response.ok) {
-        const payload = await response.json();
-        if (payload.ok) data = payload.data;
+    const isGitHubPages = location.hostname.endsWith("github.io");
+
+    if (!isGitHubPages) {
+      try {
+        const response = await fetch("portfolio.php?v=" + Date.now());
+        if (response.ok) {
+          const payload = await response.json();
+          if (payload.ok) data = payload.data;
+        }
+      } catch (error) {
+        data = null;
       }
-    } catch (error) {
-      data = null;
     }
 
     if (!data) {
