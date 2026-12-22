@@ -2,14 +2,28 @@ let portfolio = null;
 
 async function loadPortfolio() {
   try {
-    const response = await fetch("portfolio.php?v=" + Date.now());
-    if (!response.ok) throw new Error("Gagal memuat data portfolio");
-    const payload = await response.json();
-    if (!payload.ok) throw new Error(payload.message);
-    portfolio = payload.data;
+    let data = null;
+    try {
+      const response = await fetch("portfolio.php?v=" + Date.now());
+      if (response.ok) {
+        const payload = await response.json();
+        if (payload.ok) data = payload.data;
+      }
+    } catch (error) {
+      data = null;
+    }
+
+    if (!data) {
+      const response = await fetch("data.json?v=" + Date.now());
+      if (!response.ok) throw new Error("Gagal memuat data portfolio");
+      data = await response.json();
+    }
+
+    portfolio = data;
     renderPortfolio(portfolio);
   } catch (error) {
     document.querySelector("#loader p").textContent = "Portfolio belum dapat dimuat.";
+    document.querySelector("#loader").classList.add("hide");
   }
 }
 
