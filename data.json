@@ -1,0 +1,66 @@
+{
+  "profile": {
+    "name": "Adit Firmansyah",
+    "hello": "Halo, saya",
+    "role": "Mahasiswa Teknologi Informasi | Sopir & Pengirim Rokok | CCTV Technician",
+    "tagline": "Membangun Masa Depan Melalui Pendidikan, Bisnis, dan Teknologi.",
+    "heroImage": "assets/images/hero.jpg",
+    "logo": "Adit"
+  },
+  "about": {
+    "title": "Tentang Saya",
+    "image": "assets/images/profil.jpg",
+    "paragraphs": [
+      "Saya Adit Firmansyah, mahasiswa semester 5 Program Studi Teknologi Informasi di Fakultas Teknik dan Transformasi Digital Universitas Annuqayah. Saya tidak hanya fokus pada perkuliahan, tetapi juga ingin terus berkembang lewat pengalaman nyata di luar kelas.",
+      "Pada pagi hari saya berkuliah di Program Studi Teknologi Informasi dan mengembangkan bisnis pengiriman ayam. Saya aktif sebagai anggota organisasi Sanggar PADI LS yang berdiri sejak tahun 2001. Pada malam hari saya berperan sebagai sopir sekaligus pengirim rokok, bertanggung jawab atas pengiriman serta distribusi pesanan kepada pelanggan. Pada sore hari, saya membuat dan memasang CCTV serta mendokumentasikan kegiatannya melalui TikTok.",
+      "Saya memiliki jiwa wirausaha, mandiri, disiplin, dan tertarik dengan perkembangan teknologi informasi."
+    ],
+    "cards": [
+      {"icon": "fa-solid fa-graduation-cap", "title": "Pagi Hari", "text": "Berkuliah dan mengembangkan bisnis pengiriman ayam"},
+      {"icon": "fa-solid fa-truck-fast", "title": "Malam Hari", "text": "Sopir dan pengirim rokok pada malam hari"},
+      {"icon": "fa-solid fa-video", "title": "Sore Hari", "text": "Pemasangan dan instalasi CCTV"}
+    ]
+  },
+  "skills": {
+    "title": "Keahlian",
+    "subtitle": "Bar menunjukkan tingkat kemampuan praktik yang saya jalani sehari-hari, bukan sertifikasi.",
+    "items": [
+      {"icon": "fa-solid fa-video", "title": "CCTV Installation", "level": 85},
+      {"icon": "fa-solid fa-sliders", "title": "CCTV Configuration", "level": 75},
+      {"icon": "fa-solid fa-network-wired", "title": "Basic Networking", "level": 65},
+      {"icon": "fa-solid fa-briefcase", "title": "Business Management", "level": 70},
+      {"icon": "fa-solid fa-truck-fast", "title": "Distribution & Delivery", "level": 90},
+      {"icon": "fa-solid fa-clock", "title": "Time Management", "level": 80}
+    ]
+  },
+  "projects": {
+    "title": "Portofolio",
+    "items": [
+      {"title": "Pengiriman Rokok", "description": "Kegiatan sebagai sopir sekaligus pengirim rokok kepada pelanggan pada malam hari.", "detail": "Pada malam hari, saya berperan sebagai sopir sekaligus pengirim rokok dan bertanggung jawab pada pengiriman serta distribusi pesanan kepada pelanggan.", "image": "assets/images/pengiriman.jpg", "wide": false, "gallery": ["assets/images/pengiriman.jpg"]},
+      {"title": "Aktivitas Pribadi", "description": "Dokumentasi kegiatan dan momen pribadi Adit.", "detail": "Dokumentasi kegiatan dan momen pribadi sebagai bagian dari keseharian Adit.", "image": "assets/images/sore-hari.jpg", "wide": false, "gallery": ["assets/images/sore-hari.jpg"]},
+      {"title": "Proses Persiapan Barang", "description": "Dokumentasi aktivitas persiapan dan pengelolaan barang pengiriman.", "detail": "Dokumentasi kegiatan persiapan dan pengelolaan barang sebelum proses pengiriman.", "image": "assets/images/belajar.jpg", "wide": false, "gallery": ["assets/images/belajar.jpg"]},
+      {"title": "Bisnis Pengiriman Ayam", "description": "Usaha yang sedang dikembangkan untuk melayani pengiriman dan distribusi ayam.", "detail": "Pengiriman ayam adalah bisnis yang sedang dikembangkan untuk mendukung distribusi, pengiriman, dan pelayanan kepada pelanggan.", "image": "assets/images/pengiriman-ayam-1.jpg", "wide": true, "gallery": ["assets/images/pengiriman-ayam-1.jpg", "assets/images/pengiriman-ayam-2.jpg"]},
+      {"title": "Pemasangan & Konten CCTV", "description": "Pembuatan dan pemasangan CCTV setiap sore, didokumentasikan melalui TikTok.", "detail": "Setiap sore saya membuat dan memasang CCTV, kemudian mendokumentasikan serta mengunggah kegiatan tersebut ke TikTok.", "image": "assets/images/cctv-1.jpg", "wide": true, "gallery": ["assets/images/cctv-1.jpg", "assets/images/cctv-2.jpg"]},
+      {"title": "Organisasi Sanggar PADI LS", "description": "Aktivitas organisasi dan dokumentasi bersama anggota Sanggar PADI LS.", "detail": "Sanggar PADI LS adalah organisasi seni dan budaya yang didirikan pada tahun 2001.", "image": "assets/images/sanggar-padi-ls-kegiatan.jpg", "wide": true, "gallery": ["assets/images/logo-sanggar-padi-ls.jpg", "assets/images/sanggar-padi-ls-kegiatan.jpg"]}
+    ]
+  },
+  "education": {
+    "title": "Pendidikan",
+    "icon": "fa-solid fa-building-columns",
+    "items": [
+      {"label": "Fakultas", "value": "Teknik dan Transformasi Digital"},
+      {"label": "Program Studi", "value": "Teknologi Informasi"},
+      {"label": "Semester", "value": "5"},
+      {"label": "Status", "value": "Mahasiswa aktif"}
+    ]
+  },
+  "contact": {
+    "title": "Hubungi Saya",
+    "description": "Punya pertanyaan atau ingin bekerja sama? Kirim pesan lewat form ini, atau hubungi saya langsung.",
+    "whatsapp": "6281776480328",
+    "email": "maditiyafirmansyah657@gmail.com",
+    "instagram": "ditts_k1a",
+    "tiktok": "kamera_kaberek_katemor44"
+  },
+  "footer": "Copyright © 2026 Adit Firmansyah"
+}
