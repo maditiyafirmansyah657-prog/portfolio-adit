@@ -107,8 +107,13 @@ function renderPortfolio(data) {
 
 function setupDynamicInteractions() {
   const adminEntry = document.querySelector(".admin-entry");
-  if (adminEntry && location.hostname.endsWith("github.io")) {
-    adminEntry.remove();
+  if (!adminEntry && !location.hostname.endsWith("github.io")) {
+    const footerInner = document.querySelector(".footer-inner");
+    const link = document.createElement("a");
+    link.href = "admin.php";
+    link.className = "admin-entry";
+    link.innerHTML = '<i class="fa-solid fa-lock"></i><span><small>Area Pemilik</small>Masuk Panel Admin</span><i class="fa-solid fa-arrow-right"></i>';
+    footerInner.appendChild(link);
   }
 
   const navbar = document.querySelector("#navbar");
