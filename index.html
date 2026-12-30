@@ -7,7 +7,7 @@
   <title>Adit Firmansyah | Portofolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css?v=20261222">
 </head>
@@ -18,12 +18,12 @@
       <a href="#beranda" class="logo" id="logo">Adit<span>.</span></a>
       <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navMenu"><i class="fa-solid fa-bars"></i></button>
       <nav><ul class="nav-menu" id="navMenu">
-        <li><a href="#beranda" class="nav-link">Beranda</a></li>
-        <li><a href="#tentang" class="nav-link">Tentang Saya</a></li>
-        <li><a href="#keahlian" class="nav-link">Keahlian</a></li>
-        <li><a href="#portofolio" class="nav-link">Portofolio</a></li>
-        <li><a href="#pendidikan" class="nav-link">Pendidikan</a></li>
-        <li><a href="#kontak" class="nav-link">Kontak</a></li>
+        <li><a href="#beranda" class="nav-link" id="navHome">Beranda</a></li>
+        <li><a href="#tentang" class="nav-link" id="navAbout">Tentang Saya</a></li>
+        <li><a href="#keahlian" class="nav-link" id="navSkills">Keahlian</a></li>
+        <li><a href="#portofolio" class="nav-link" id="navProjects">Portofolio</a></li>
+        <li><a href="#pendidikan" class="nav-link" id="navEducation">Pendidikan</a></li>
+        <li><a href="#kontak" class="nav-link" id="navContact">Kontak</a></li>
       </ul></nav>
     </div>
   </header>
@@ -36,23 +36,29 @@
           <p class="hero-role" id="heroRole"></p>
           <p class="hero-tagline" id="heroTagline"></p>
           <div class="hero-actions">
-            <a href="#portofolio" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> Lihat Portofolio</a>
-            <a href="#kontak" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> Hubungi Saya</a>
+            <a href="#portofolio" class="btn btn-primary"><i class="fa-solid fa-briefcase"></i> <span id="heroPortfolioButton">Lihat Portofolio</span></a>
+            <a href="#kontak" class="btn btn-outline"><i class="fa-solid fa-paper-plane"></i> <span id="heroContactButton">Hubungi Saya</span></a>
           </div>
         </div>
-        <div class="hero-photo"><img id="heroImage" src="" alt=""></div>
+        <div class="hero-photo"><span class="hero-energy" aria-hidden="true"></span><img id="heroImage" src="" alt=""></div>
       </div>
-      <a href="#tentang" class="scroll-hint" aria-label="Gulir ke bawah"><i class="fa-solid fa-chevron-down"></i></a>
+      <a href="#tentang" class="scroll-hint" id="scrollHint" aria-label="Gulir ke bawah"><i class="fa-solid fa-chevron-down"></i></a>
     </section>
-    <section id="tentang" class="section"><div class="container"><h2 class="section-title" id="aboutTitle"></h2><div class="about-grid"><div class="about-photo reveal"><img id="aboutImage" src="" alt=""></div><div class="about-text reveal"><div id="aboutParagraphs"></div><div class="info-cards" id="aboutCards"></div></div></div></div></section>
+    <section id="tentang" class="section"><div class="container"><h2 class="section-title" id="aboutTitle"></h2><div class="about-grid"><div class="about-photo reveal"><img id="aboutImage" src="" alt="" loading="lazy"></div><div class="about-text reveal"><div id="aboutParagraphs"></div><div class="info-cards" id="aboutCards"></div></div></div></div></section>
     <section id="keahlian" class="section section-alt"><div class="container"><h2 class="section-title" id="skillsTitle"></h2><p class="section-sub" id="skillsSubtitle"></p><div class="skills-grid" id="skillsGrid"></div></div></section>
     <section id="portofolio" class="section"><div class="container"><h2 class="section-title" id="projectsTitle"></h2><div class="project-grid" id="projectsGrid"></div></div></section>
     <section id="pendidikan" class="section section-alt"><div class="container"><h2 class="section-title" id="educationTitle"></h2><div class="edu-card reveal"><i id="educationIcon"></i><ul id="educationItems"></ul></div></div></section>
-    <section id="kontak" class="section"><div class="container"><h2 class="section-title" id="contactTitle"></h2><div class="contact-grid"><div class="contact-info reveal"><p id="contactDescription"></p><ul id="contactList"></ul><a id="waButton" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Chat via WhatsApp</a></div><form class="contact-form reveal" id="contactForm" novalidate><label for="fName">Nama</label><input type="text" id="fName" required placeholder="Nama kamu"><label for="fMsg">Pesan</label><textarea id="fMsg" rows="5" required placeholder="Tulis pesanmu di sini"></textarea><p class="form-error" id="formError" role="alert"></p><button type="submit" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> Kirim lewat WhatsApp</button></form></div></div></section>
+    <section id="kontak" class="section"><div class="container"><h2 class="section-title" id="contactTitle"></h2><div class="contact-grid"><div class="contact-info reveal"><p id="contactDescription"></p><ul id="contactList"></ul><a id="waButton" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> <span id="waButtonText">Chat via WhatsApp</span></a></div><form class="contact-form reveal" id="contactForm" novalidate><label for="fName" id="contactNameLabel">Nama</label><input type="text" id="fName" required placeholder="Nama kamu"><label for="fMsg" id="contactMessageLabel">Pesan</label><textarea id="fMsg" rows="5" required placeholder="Tulis pesanmu di sini"></textarea><p class="form-error" id="formError" role="alert"></p><button type="submit" class="btn btn-primary"><i class="fa-brands fa-whatsapp"></i> <span id="contactSubmitText">Kirim lewat WhatsApp</span></button></form></div></div></section>
   </main>
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand"><strong id="footerName">Adit Firmansyah</strong><p id="footerText"></p></div>
+      <div class="footer-social" id="footerSocial" aria-label="Media sosial"></div>
+      <a href="admin.php" class="admin-entry" id="adminEntry" hidden>
+        <i class="fa-solid fa-lock"></i>
+        <span><small id="adminEntrySmall">Area Pemilik</small><span id="adminEntryText">Masuk Panel Admin</span></span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
     </div>
   </footer>
   <button class="to-top" id="toTop" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>

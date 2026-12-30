@@ -1,5 +1,14 @@
 let data = null;
 let currentTab = "profile";
+const defaultUi = {
+  navHome:"Beranda", navAbout:"Tentang Saya", navSkills:"Keahlian", navProjects:"Portofolio", navEducation:"Pendidikan", navContact:"Kontak",
+  menuOpen:"Buka menu", menuClose:"Tutup menu", heroPortfolio:"Lihat Portofolio", heroContact:"Hubungi Saya", scrollDown:"Gulir ke bawah",
+  contactNameLabel:"Nama", contactNamePlaceholder:"Nama kamu", contactMessageLabel:"Pesan", contactMessagePlaceholder:"Tulis pesanmu di sini",
+  contactSubmit:"Kirim lewat WhatsApp", contactError:"Isi nama dan pesan terlebih dahulu.", whatsappChat:"Chat via WhatsApp",
+  whatsappIntro:"Halo {name}, saya", whatsappView:"melihat portofolio Anda.", projectDetail:"Lihat detail", projectEnlarge:"Perbesar", projectPhoto:"foto",
+  modalClose:"Tutup", toTop:"Kembali ke atas", loader:"Memuat portofolio…", loadError:"Portfolio belum dapat dimuat.",
+  adminSmall:"Area Pemilik", adminButton:"Masuk Panel Admin"
+};
 
 const loginView = document.querySelector("#loginView");
 const adminView = document.querySelector("#adminView");
@@ -24,6 +33,7 @@ async function init() {
   if (!response.ok) { location.href = "admin.php?action=logout"; return; }
   const result = await response.json();
   data = result.data;
+  data.ui = { ...defaultUi, ...(data.ui || {}) };
   renderTab();
 }
 
@@ -111,7 +121,7 @@ function bindEditor() {
 }
 
 function renderTab() {
-  const titles = { profile: "Profil", about: "Tentang Saya", skills: "Keahlian", projects: "Portofolio", media: "Semua Foto", education: "Pendidikan", contact: "Kontak" };
+  const titles = { profile: "Profil", about: "Tentang Saya", skills: "Keahlian", projects: "Portofolio", media: "Semua Foto", education: "Pendidikan", contact: "Kontak", ui: "Tampilan" };
   document.querySelector("#tabTitle").textContent = titles[currentTab];
 
   if (currentTab === "profile") {
@@ -166,6 +176,30 @@ function renderTab() {
   }
   if (currentTab === "contact") {
     editor.innerHTML = `<div class="panel"><h2>Kontak</h2><div class="grid">${field("Judul", data.contact.title, "contact.title")}${field("Deskripsi", data.contact.description, "contact.description", "textarea", true)}${field("Nomor WhatsApp (62...)", data.contact.whatsapp, "contact.whatsapp")}${field("Email", data.contact.email, "contact.email")}${field("Instagram (tanpa @)", data.contact.instagram, "contact.instagram")}${field("TikTok (tanpa @)", data.contact.tiktok, "contact.tiktok")}</div></div>`;
+  }
+  if (currentTab === "ui") {
+    editor.innerHTML = `<div class="panel"><h2>Menu dan Hero</h2><div class="grid">
+      ${field("Menu Beranda", data.ui.navHome, "ui.navHome")}${field("Menu Tentang", data.ui.navAbout, "ui.navAbout")}
+      ${field("Menu Keahlian", data.ui.navSkills, "ui.navSkills")}${field("Menu Portofolio", data.ui.navProjects, "ui.navProjects")}
+      ${field("Menu Pendidikan", data.ui.navEducation, "ui.navEducation")}${field("Menu Kontak", data.ui.navContact, "ui.navContact")}
+      ${field("Tombol Hero Portofolio", data.ui.heroPortfolio, "ui.heroPortfolio")}${field("Tombol Hero Kontak", data.ui.heroContact, "ui.heroContact")}
+      ${field("Aria Buka Menu", data.ui.menuOpen, "ui.menuOpen")}${field("Aria Tutup Menu", data.ui.menuClose, "ui.menuClose")}
+      ${field("Aria Gulir ke Bawah", data.ui.scrollDown, "ui.scrollDown")}
+    </div></div>
+    <div class="panel"><h2>Form Kontak dan WhatsApp</h2><div class="grid">
+      ${field("Label Nama", data.ui.contactNameLabel, "ui.contactNameLabel")}${field("Placeholder Nama", data.ui.contactNamePlaceholder, "ui.contactNamePlaceholder")}
+      ${field("Label Pesan", data.ui.contactMessageLabel, "ui.contactMessageLabel")}${field("Placeholder Pesan", data.ui.contactMessagePlaceholder, "ui.contactMessagePlaceholder")}
+      ${field("Tombol Kirim", data.ui.contactSubmit, "ui.contactSubmit")}${field("Pesan Validasi", data.ui.contactError, "ui.contactError", "text", true)}
+      ${field("Tombol Chat WhatsApp", data.ui.whatsappChat, "ui.whatsappChat")}${field("Awalan Pesan WhatsApp", data.ui.whatsappIntro, "ui.whatsappIntro", "text", true)}
+      ${field("Lanjutan Pesan WhatsApp", data.ui.whatsappView, "ui.whatsappView", "text", true)}
+    </div></div>
+    <div class="panel"><h2>Detail, Aksesibilitas, dan Admin</h2><div class="grid">
+      ${field("Tombol Detail Proyek", data.ui.projectDetail, "ui.projectDetail")}${field("Aria Perbesar", data.ui.projectEnlarge, "ui.projectEnlarge")}
+      ${field("Aria Foto", data.ui.projectPhoto, "ui.projectPhoto")}${field("Aria Tutup Modal", data.ui.modalClose, "ui.modalClose")}
+      ${field("Aria Kembali ke Atas", data.ui.toTop, "ui.toTop")}${field("Teks Memuat", data.ui.loader, "ui.loader")}
+      ${field("Teks Gagal Memuat", data.ui.loadError, "ui.loadError")}${field("Label Kecil Admin", data.ui.adminSmall, "ui.adminSmall")}
+      ${field("Tombol Masuk Admin", data.ui.adminButton, "ui.adminButton", "text", true)}
+    </div></div>`;
   }
   bindEditor();
 }

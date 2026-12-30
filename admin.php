@@ -103,6 +103,7 @@ $loggedIn = isset($_SESSION['portfolio_admin']);
         <button data-tab="media"><i class="fa-solid fa-images"></i> Semua Foto</button>
         <button data-tab="education"><i class="fa-solid fa-graduation-cap"></i> Pendidikan</button>
         <button data-tab="contact"><i class="fa-solid fa-envelope"></i> Kontak</button>
+        <button data-tab="ui"><i class="fa-solid fa-palette"></i> Tampilan</button>
       </nav>
       <a class="view-site" href="index.html" target="_blank"><i class="fa-solid fa-eye"></i> Lihat Website</a>
       <a class="logout" href="admin.php?action=logout"><i class="fa-solid fa-right-from-bracket"></i> Keluar</a>
