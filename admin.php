@@ -77,7 +77,7 @@ $loggedIn = isset($_SESSION['portfolio_admin']);
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="admin.css?v=20261222">
+  <link rel="stylesheet" href="admin.css?v=20261230b">
 </head>
 <body>
   <div id="loginView" class="login-view" <?= $loggedIn ? 'hidden' : '' ?>>
@@ -114,6 +114,6 @@ $loggedIn = isset($_SESSION['portfolio_admin']);
       <form id="editor" class="editor"></form>
     </section>
   </main>
-  <script src="admin.js?v=20261222"></script>
+  <script src="admin.js?v=20261230b"></script>
 </body>
 </html>
