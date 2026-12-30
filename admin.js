@@ -44,7 +44,14 @@ function field(label, value, key, type = "text", full = false) {
 }
 
 function imageField(label, value, key) {
-  return `<div class="field full"><label>${escapeHtml(label)}</label><div class="image-row"><input type="text" data-key="${key}" value="${escapeHtml(value)}"><button type="button" class="upload-button" data-upload="${key}"><i class="fa-solid fa-upload"></i> Upload</button></div><div class="image-preview"><img data-preview="${key}" src="${escapeHtml(value)}" alt="Pratinjau ${escapeHtml(label)}"><span data-preview-fallback="${key}" hidden>Foto tidak dapat dimuat</span></div></div>`;
+  const projectMatch = key.match(/^projects\.items\.(\d+)/);
+  const project = projectMatch ? data.projects.items[Number(projectMatch[1])] : null;
+  let previewClass = "preview-default";
+  if (key === "profile.heroImage") previewClass = "preview-hero";
+  else if (key === "about.image") previewClass = "preview-about";
+  else if (project && key.includes(".gallery.")) previewClass = "preview-gallery" + (project.wide ? " preview-wide" : "");
+  else if (project) previewClass = "preview-project" + (project.wide ? " preview-wide" : "");
+  return `<div class="field full"><label>${escapeHtml(label)}</label><div class="image-row"><input type="text" data-key="${key}" value="${escapeHtml(value)}"><button type="button" class="upload-button" data-upload="${key}"><i class="fa-solid fa-upload"></i> Upload</button></div><div class="image-preview ${previewClass}"><img data-preview="${key}" src="${escapeHtml(value)}" alt="Pratinjau ${escapeHtml(label)}"><span data-preview-fallback="${key}" hidden>Foto tidak dapat dimuat</span></div></div>`;
 }
 
 function booleanField(label, value, key) {
