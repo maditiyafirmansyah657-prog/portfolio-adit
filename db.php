@@ -1,5 +1,15 @@
 <?php
-$dbConfig = [
+$httpHost = strtolower($_SERVER['HTTP_HOST'] ?? '');
+$isInfinityFree = strpos($httpHost, '42web.io') !== false ||
+  strpos($httpHost, 'infinityfreeapp.com') !== false ||
+  strpos($httpHost, 'infinityfree.io') !== false;
+$dbConfig = $isInfinityFree ? [
+  'host' => 'sql103.infinityfree.com',
+  'port' => '3306',
+  'name' => 'if0_43622564_portfolio_adit',
+  'user' => 'if0_43622564',
+  'pass' => '__MYSQL_PASSWORD__'
+] : [
   'host' => '127.0.0.1',
   'port' => '3308',
   'name' => 'portfolio_adit',
@@ -21,11 +31,13 @@ function getDatabase() {
 
 function initializeDatabase() {
   global $dbConfig;
-  $dsn = "mysql:host={$dbConfig['host']};port={$dbConfig['port']};charset=utf8mb4";
-  $server = new PDO($dsn, $dbConfig['user'], $dbConfig['pass'], [
-    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
-  ]);
-  $server->exec("CREATE DATABASE IF NOT EXISTS `{$dbConfig['name']}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+  if ($dbConfig['host'] === '127.0.0.1') {
+    $dsn = "mysql:host={$dbConfig['host']};port={$dbConfig['port']};charset=utf8mb4";
+    $server = new PDO($dsn, $dbConfig['user'], $dbConfig['pass'], [
+      PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION
+    ]);
+    $server->exec("CREATE DATABASE IF NOT EXISTS `{$dbConfig['name']}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+  }
 
   $pdo = getDatabase();
   $pdo->exec("CREATE TABLE IF NOT EXISTS portfolio_content (

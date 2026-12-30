@@ -44,7 +44,7 @@ function field(label, value, key, type = "text", full = false) {
 }
 
 function imageField(label, value, key) {
-  return `<div class="field full"><label>${escapeHtml(label)}</label><div class="image-row"><input type="text" data-key="${key}" value="${escapeHtml(value)}"><button type="button" class="upload-button" data-upload="${key}"><i class="fa-solid fa-upload"></i> Upload</button></div></div>`;
+  return `<div class="field full"><label>${escapeHtml(label)}</label><div class="image-row"><input type="text" data-key="${key}" value="${escapeHtml(value)}"><button type="button" class="upload-button" data-upload="${key}"><i class="fa-solid fa-upload"></i> Upload</button></div><div class="image-preview"><img data-preview="${key}" src="${escapeHtml(value)}" alt="Pratinjau ${escapeHtml(label)}"><span data-preview-fallback="${key}" hidden>Foto tidak dapat dimuat</span></div></div>`;
 }
 
 function booleanField(label, value, key) {
@@ -65,12 +65,29 @@ function setByPath(path, value) {
 }
 
 function bindEditor() {
+  function updatePreview(key, value) {
+    const preview = editor.querySelector(`[data-preview="${key}"]`);
+    const fallback = editor.querySelector(`[data-preview-fallback="${key}"]`);
+    if (!preview || !fallback) return;
+    if (!value) {
+      preview.hidden = true;
+      fallback.hidden = false;
+      fallback.textContent = "Belum ada foto";
+      return;
+    }
+    preview.hidden = false;
+    fallback.hidden = true;
+    preview.src = value;
+  }
   editor.querySelectorAll("[data-key]").forEach(input => {
     input.addEventListener("input", () => {
       let value = input.value;
       if (input.type === "number") value = Number(value);
       if (input.dataset.key.includes(".wide")) value = value === "1" || value === true;
       setByPath(input.dataset.key, value);
+      if (input.type === "text" && input.dataset.key.match(/(^|\.)(heroImage|image|gallery)(\.|$)/)) {
+        updatePreview(input.dataset.key, value);
+      }
     });
   });
   editor.querySelectorAll("[data-upload]").forEach(button => {
@@ -91,12 +108,27 @@ function bindEditor() {
           const textInput = button.previousElementSibling;
           textInput.value = result.path;
           setByPath(key, result.path);
+          updatePreview(key, result.path);
           showStatus("Gambar berhasil diupload.");
         } else showStatus(result.message || "Upload gagal.", true);
         button.disabled = false;
         button.innerHTML = '<i class="fa-solid fa-upload"></i> Upload';
       };
       input.click();
+    });
+  });
+  editor.querySelectorAll("[data-preview]").forEach(preview => {
+    const fallback = editor.querySelector(`[data-preview-fallback="${preview.dataset.preview}"]`);
+    preview.addEventListener("error", () => {
+      preview.hidden = true;
+      if (fallback) {
+        fallback.hidden = false;
+        fallback.textContent = "Foto tidak dapat dimuat";
+      }
+    });
+    preview.addEventListener("load", () => {
+      preview.hidden = false;
+      if (fallback) fallback.hidden = true;
     });
   });
   editor.querySelectorAll("[data-remove-array]").forEach(button => button.onclick = () => {
